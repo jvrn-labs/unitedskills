@@ -17,14 +17,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1360, height: 900),
                           styleMask: [.titled, .closable, .miniaturizable, .resizable],
                           backing: .buffered, defer: false)
-        window.title = "Untitled Skills"
+        window.title = "Unitedskills"
         window.titlebarAppearsTransparent = true
         window.backgroundColor = bg
         window.minSize = NSSize(width: 720, height: 520)
         window.contentView = web
         window.delegate = self
-        window.setFrameAutosaveName("UntitledSkillsMain")
-        if !window.setFrameUsingName("UntitledSkillsMain") { window.center() }
+        window.setFrameAutosaveName("UnitedskillsMain")
+        if !window.setFrameUsingName("UnitedskillsMain") { window.center() }
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         startServer()
@@ -33,13 +33,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     func startServer() {
         guard let res = Bundle.main.resourcePath else { return }
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("UntitledSkills").path
+            .appendingPathComponent("Unitedskills").path
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
         p.arguments = [res + "/server/server.py", "0"]
         var env = ProcessInfo.processInfo.environment
         env["PATH"] = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"   // so `gh` is found for star counts
-        env["UNTITLED_SKILLS_DATA"] = support
+        env["UNITEDSKILLS_DATA"] = support
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         p.environment = env
         let pipe = Pipe(); p.standardOutput = pipe; p.standardError = FileHandle.nullDevice
@@ -82,11 +82,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
             let i = NSMenuItem(title: title, action: sel, keyEquivalent: key); i.keyEquivalentModifierMask = mods; return i
         }
         let app = NSMenuItem(); main.addItem(app); let am = NSMenu(); app.submenu = am
-        am.addItem(item("About Untitled Skills", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""))
+        am.addItem(item("About Unitedskills", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""))
         am.addItem(.separator())
-        am.addItem(item("Hide Untitled Skills", #selector(NSApplication.hide(_:)), "h"))
+        am.addItem(item("Hide Unitedskills", #selector(NSApplication.hide(_:)), "h"))
         am.addItem(.separator())
-        am.addItem(item("Quit Untitled Skills", #selector(NSApplication.terminate(_:)), "q"))
+        am.addItem(item("Quit Unitedskills", #selector(NSApplication.terminate(_:)), "q"))
         let ed = NSMenuItem(); main.addItem(ed); let em = NSMenu(title: "Edit"); ed.submenu = em
         em.addItem(item("Undo", Selector(("undo:")), "z")); em.addItem(item("Redo", Selector(("redo:")), "z", [.command, .shift]))
         em.addItem(.separator())

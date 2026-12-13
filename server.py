@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Untitled Skills — local browser for your Claude skills. Rescans skill folders on every request, so
+"""Unitedskills — local browser for your Claude skills. Rescans skill folders on every request, so
 installed/removed skills show up without restarting. Stdlib only.
 Run: python3 server.py [port]   ->  http://127.0.0.1:8765"""
 import hashlib, json, os, re, subprocess, sys, threading, time, urllib.request
@@ -14,7 +14,7 @@ ROOTS = [  # (label, path)
     ("plugin", HOME / ".claude" / "plugins" / "cache"),
 ]
 SKIP = {".trash", "node_modules", ".git"}
-DATA = Path(os.environ.get("UNTITLED_SKILLS_DATA", HERE)); DATA.mkdir(parents=True, exist_ok=True)
+DATA = Path(os.environ.get("UNITEDSKILLS_DATA", HERE)); DATA.mkdir(parents=True, exist_ok=True)
 STARS_FILE = DATA / "stars_cache.json"
 STARS_TTL = 24 * 3600
 _lock = threading.Lock(); _fetching = False
