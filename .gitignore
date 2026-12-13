@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+stars_cache.json
+app/build/
+.DS_Store
